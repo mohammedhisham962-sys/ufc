@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <linearGradient id="auroraBg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="50%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="auroraMark" x1="36" y1="36" x2="156" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#auroraBg)"/>
+  <rect x="16" y="16" width="160" height="160" rx="34" fill="#FFFFFF" fill-opacity="0.72" stroke="#DDD6FE" stroke-width="2"/>
+  <path d="M54 96C54 72.804 72.804 54 96 54C112.905 54 127.475 63.989 134.132 78.383H114.2C109.724 72.662 103.246 69 96 69C81.088 69 69 81.088 69 96C69 110.912 81.088 123 96 123C108.282 123 118.647 114.798 121.926 103.5H96V89.5H138V96C138 119.196 119.196 138 96 138C72.804 138 54 119.196 54 96Z" fill="url(#auroraMark)"/>
+</svg>
