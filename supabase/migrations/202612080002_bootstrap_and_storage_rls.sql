@@ -66,6 +66,7 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public
 AS $$
+#variable_conflict use_column
 DECLARE
   v_org_id uuid;
   v_branch_id uuid;
@@ -78,9 +79,9 @@ BEGIN
   END IF;
 
   -- Locate global org_owner system role
-  SELECT id INTO v_owner_role_id
-  FROM public.roles
-  WHERE organization_id IS NULL AND slug = 'org_owner'
+  SELECT r.id INTO v_owner_role_id
+  FROM public.roles r
+  WHERE r.organization_id IS NULL AND r.slug = 'org_owner'
   LIMIT 1;
 
   IF v_owner_role_id IS NULL THEN
@@ -128,7 +129,7 @@ BEGIN
         v_mod ->> 'module_key',
         COALESCE((v_mod ->> 'enabled')::boolean, true)
       )
-      ON CONFLICT (organization_id, module_key) DO UPDATE
+      ON CONFLICT ON CONSTRAINT uq_org_modules_org_key DO UPDATE
         SET enabled = EXCLUDED.enabled;
     END LOOP;
   END IF;
