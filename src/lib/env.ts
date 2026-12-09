@@ -24,10 +24,22 @@ function sanitizeEnvValue(value: string | undefined): string | undefined {
   return trimmed;
 }
 
+function resolveDefaultAppUrl(): string {
+  const explicit = sanitizeEnvValue(process.env.NEXT_PUBLIC_APP_URL);
+  if (explicit) return explicit;
+
+  const vercelProd = sanitizeEnvValue(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+  if (vercelProd) return `https://${vercelProd}`;
+
+  const vercelUrl = sanitizeEnvValue(process.env.VERCEL_URL);
+  if (vercelUrl) return `https://${vercelUrl}`;
+
+  return "http://localhost:3000";
+}
+
 export function getPublicEnv() {
   const parsed = publicEnvSchema.safeParse({
-    NEXT_PUBLIC_APP_URL:
-      sanitizeEnvValue(process.env.NEXT_PUBLIC_APP_URL) ?? "http://localhost:3000",
+    NEXT_PUBLIC_APP_URL: resolveDefaultAppUrl(),
     NEXT_PUBLIC_APP_NAME:
       sanitizeEnvValue(process.env.NEXT_PUBLIC_APP_NAME) ?? "Gym HRMS",
     NEXT_PUBLIC_SUPABASE_URL: sanitizeEnvValue(

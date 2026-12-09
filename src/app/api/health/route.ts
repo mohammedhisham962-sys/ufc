@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
   isSupabaseAdminConfigured,
@@ -15,8 +16,11 @@ export async function GET() {
 
   if (supabaseConfigured) {
     try {
-      const supabase = await createSupabaseServerClient();
-      const { data, error } = await supabase
+      const client = adminConfigured
+        ? createSupabaseAdminClient()
+        : await createSupabaseServerClient();
+
+      const { data, error } = await client
         .from("permissions")
         .select("key")
         .limit(1);
@@ -36,9 +40,11 @@ export async function GET() {
   return NextResponse.json(
     {
       status:
-        supabaseConfigured && databaseReachable ? "healthy" : "setup_required",
+        supabaseConfigured && databaseReachable && schemaSeeded
+          ? "healthy"
+          : "setup_required",
       service: "gym-hrms",
-      phase: 1,
+      phase: 2,
       checks: {
         supabasePublicEnv: supabaseConfigured,
         supabaseAdminEnv: adminConfigured,
